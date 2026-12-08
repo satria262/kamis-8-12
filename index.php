@@ -6,6 +6,11 @@ if (!isset($_SESSION['students'])) {
     $_SESSION['students'] = [];
 }
 
+$detailIndex = null;
+if (isset($_GET['detail'])) {
+    $detailIndex = (int) $_GET['detail'];
+}
+
 // Tambah siswa
 if (isset($_POST['add'])) {
     $name = trim($_POST['name']);
@@ -123,6 +128,26 @@ if (isset($_POST['delete'])) {
         .delete-btn {
             background: #ffe5e5;
             color: #c62828;
+        }
+
+        .detail-btn,
+        .back-btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .detail-btn {
+            background: #e8f0fe;
+            color: #1d4ed8;
+        }
+
+        .back-btn {
+            background: #263b53;
+            color: white;
+            margin-bottom: 10px;
         }
 
         .status-lulus {
@@ -243,6 +268,7 @@ if (isset($_POST['delete'])) {
                         <th>Rata-rata</th>
                         <th>Aksi</th>
                         <th>Keterangan</th>
+                        <th>Detail</th>
                     </tr>
                 </thead>
 
@@ -251,14 +277,26 @@ if (isset($_POST['delete'])) {
                 <?php if (empty($_SESSION['students'])): ?>
 
                     <tr>
-                        <td colspan="8" class="empty">
+                        <td colspan="9" class="empty">
                             Belum ada data siswa.
                         </td>
                     </tr>
 
                 <?php else: ?>
 
-                    <?php foreach ($_SESSION['students'] as $index => $student): ?>
+                    <?php if ($detailIndex !== null && !isset($_SESSION['students'][$detailIndex])): ?>
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Data siswa tidak ditemukan.
+                            </td>
+                        </tr>
+                    <?php else: ?>
+
+                        <?php foreach ($_SESSION['students'] as $index => $student): ?>
+
+                            <?php if ($detailIndex !== null && $detailIndex !== $index): ?>
+                                <?php continue; ?>
+                            <?php endif; ?>
 
                         <?php
                             $average = (
@@ -297,9 +335,17 @@ if (isset($_POST['delete'])) {
                             <td class="<?= $average >= 70 ? 'status-lulus' : 'status-tidak-lulus' ?>">
                                 <?= $average >= 70 ? 'Lulus' : 'Tidak Lulus' ?>
                             </td>
+                            <td>
+                                <?php if ($detailIndex === null): ?>
+                                    <a href="?detail=<?= $index ?>" class="detail-btn">Detail</a>
+                                <?php else: ?>
+                                    <a href="index.php" class="back-btn">Kembali</a>
+                                <?php endif; ?>
+                            </td>
                         </tr>
+                        <?php endforeach; ?>
 
-                    <?php endforeach; ?>
+                    <?php endif; ?>
 
                 <?php endif; ?>
 
