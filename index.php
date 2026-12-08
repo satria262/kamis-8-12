@@ -125,6 +125,16 @@ if (isset($_POST['delete'])) {
             color: #c62828;
         }
 
+        .status-lulus {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .status-tidak-lulus {
+            color: #c62828;
+            font-weight: bold;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -232,6 +242,7 @@ if (isset($_POST['delete'])) {
                         <th>MTK</th>
                         <th>Rata-rata</th>
                         <th>Aksi</th>
+                        <th>Keterangan</th>
                     </tr>
                 </thead>
 
@@ -240,7 +251,7 @@ if (isset($_POST['delete'])) {
                 <?php if (empty($_SESSION['students'])): ?>
 
                     <tr>
-                        <td colspan="7" class="empty">
+                        <td colspan="8" class="empty">
                             Belum ada data siswa.
                         </td>
                     </tr>
@@ -282,6 +293,9 @@ if (isset($_POST['delete'])) {
                                     </button>
 
                                 </form>
+                            </td>
+                            <td class="<?= $average >= 70 ? 'status-lulus' : 'status-tidak-lulus' ?>">
+                                <?= $average >= 70 ? 'Lulus' : 'Tidak Lulus' ?>
                             </td>
                         </tr>
 
